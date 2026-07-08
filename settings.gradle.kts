@@ -1,0 +1,1 @@
+rootProject.name = "LMS-B2B"
