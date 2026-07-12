@@ -40,7 +40,7 @@ tasks.test {
             systemProperty("env", project.property("env") as String)
         }
     }
-    maxParallelForks = Runtime.getRuntime().availableProcessors().coerceAtMost(3)
+    maxParallelForks = Runtime.getRuntime().availableProcessors().coerceAtMost(1)
     testLogging {
         events("passed", "skipped", "failed", "standardOut", "standardError")
         showExceptions = true
