@@ -6,9 +6,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import page.ClassPage;
-import page.EmployeePage;
-import page.LoginPage;
+import pages.ClassPage;
+import pages.LoginPage;
 
 public class ClassTest extends BaseTest {
 
