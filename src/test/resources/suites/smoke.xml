@@ -12,7 +12,7 @@
             </run>
         </groups>
         <classes>
-            <class name="test.LoginTest"/>
+            <class name="test.ui.LoginTest"/>
         </classes>
     </test>
     <test name="LMSB2BEmployeeTests">
@@ -23,7 +23,55 @@
             </run>
         </groups>
         <classes>
-            <class name="test.EmployeeTest"/>
+            <class name="test.ui.EmployeeTest"/>
+        </classes>
+    </test>
+    <test name="LMSB2BClassTests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <exclude name="p2"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="test.ui.ClassTest"/>
+        </classes>
+    </test>
+
+
+    <test name="LoginTestAPI">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <exclude name="p2"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="test.api.login.LoginServiceTest"/>
+        </classes>
+    </test>
+
+    <test name="ProgramAPI">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <exclude name="p2"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="test.api.program.AddProgramServiceTest"/>
+        </classes>
+    </test>
+
+    <test name="EmployeeAPI">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <exclude name="p2"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="test.api.employee.AddEmployeeTest"/>
         </classes>
     </test>
 </suite>

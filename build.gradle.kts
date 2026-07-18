@@ -14,7 +14,22 @@ java {
     }
 }
 
+repositories {
+    mavenCentral()
+}
+
 dependencies {
+    // ---------- API TESTING ----------
+    testImplementation(platform("org.junit:junit-bom:5.10.0"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("org.testng:testng:7.11.0")
+    implementation("tools.jackson.core:jackson-databind:3.0.3")
+    testImplementation("org.slf4j:slf4j-simple:2.0.17")
+    implementation("io.github.cdimascio:dotenv-java:3.2.0")
+    implementation("com.google.code.gson:gson:2.13.2")
+    implementation("io.rest-assured:rest-assured:5.5.2")
+
     //testImplementation("org.testng:testng:7.11.0")
     testImplementation("org.testng:testng:7.10.2")
     implementation("org.seleniumhq.selenium:selenium-java:4.35.0")
@@ -23,7 +38,6 @@ dependencies {
     implementation("org.apache.poi:poi:5.4.1")
     implementation("com.aventstack:extentreports:5.1.2")
     implementation("org.apache.poi:poi-ooxml:5.4.1")
-    implementation("org.apache.logging.log4j:log4j-core:2.25.1")
     implementation("org.apache.logging.log4j:log4j-api:2.25.1")
 }
 
@@ -47,5 +61,10 @@ tasks.test {
         showCauses = true
         showStackTraces = true
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+
+    testLogging {
+        events("passed", "failed", "skipped");
+        showStandardStreams = true;
     }
 }

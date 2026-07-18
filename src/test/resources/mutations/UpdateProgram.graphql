@@ -1,0 +1,6 @@
+mutation updateDivision($id: String!, $input: DivisionInput!) {
+  updateDivision(id: $id, input: $input) {
+    id
+    __typename
+  }
+}
