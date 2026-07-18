@@ -21,7 +21,7 @@ public class AddProgramServiceTest extends BaseAuthenticatedTest {
         Assert.assertNotNull(responseBody.data.createDivision);
     }
 
-    @Test
+    @Test(groups = {"smoke"})
     public void failedAddProgram() {
         ApiResponse<AddProgramResponse> response = AddProgramService.addProgram(
                 "Program tanpa deskripsi",

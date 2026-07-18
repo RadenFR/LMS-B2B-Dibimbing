@@ -11,9 +11,9 @@ import java.util.Map;
 
 public class UpdateProgramService {
 
-    public static ApiResponse<UpdateProgramResponse> updateProgram(String id, String name, String description) {
+    public static ApiResponse<UpdateProgramResponse> updateProgram(String name, String description) {
         return updateProgram(
-                id,
+                "cca176a4-678f-414b-bac0-441faf111c79",
                 name,
                 description,
                 "training",
@@ -28,7 +28,7 @@ public class UpdateProgramService {
             String type,
             boolean isSequential
     ) {
-        String query = TestDataLoader.load("graphql/mutations/UpdateProgram.graphql");
+        String query = TestDataLoader.load("mutations/UpdateProgram.graphql");
 
         Map<String, Object> variables = UpdateProgramVariable.variables(
                 id,

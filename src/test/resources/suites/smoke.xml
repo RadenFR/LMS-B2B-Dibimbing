@@ -60,6 +60,8 @@
         </groups>
         <classes>
             <class name="test.api.program.AddProgramServiceTest"/>
+            <class name="test.api.program.UpdateProgramServiceTest"></class>
+            <class name="test.api.program.DeleteProgramServiceTest"></class>
         </classes>
     </test>
 
@@ -71,7 +73,9 @@
             </run>
         </groups>
         <classes>
-            <class name="test.api.employee.AddEmployeeTest"/>
+            <class name="test.api.employee.AddEmployeeServiceTest"/>
+            <class name="test.api.employee.UpdateEmployeeServiceTest"></class>
+            <class name="test.api.employee.DeleteEmployeeServiceTest"></class>
         </classes>
     </test>
 </suite>

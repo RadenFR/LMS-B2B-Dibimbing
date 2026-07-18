@@ -1,0 +1,6 @@
+mutation createBootcamp($input: InputBootcamp!) {
+  createBootcamp(input: $input) {
+    id
+    __typename
+  }
+}

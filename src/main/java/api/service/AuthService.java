@@ -42,6 +42,10 @@ public class AuthService {
             throw new RuntimeException("Login succeeded but sid_b2b cookie missing");
         }
 
+        System.out.println(response.getCookies());
+        System.out.println(response.getDetailedCookies());
+        System.out.println(response.getHeader("Set-Cookie"));
+
         AuthSession.setSessionCookie(sid);
         System.out.println("SET SID = " + AuthSession.getSessionCookie());
         System.out.println("SID: " + sid);

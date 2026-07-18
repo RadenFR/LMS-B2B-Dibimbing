@@ -13,9 +13,8 @@ public class UpdateProgramServiceTest extends BaseAuthenticatedTest {
     public void updateProgramSuccessfully() {
         ApiResponse<UpdateProgramResponse> response =
                 UpdateProgramService.updateProgram(
-                        "",
-                        "Tester Program",
-                        "Ini contoh tester");
+                        "Update Tester Program",
+                        "Ini contoh update tester");
 
         UpdateProgramResponse responseBody = response.getResponseBody();
 
