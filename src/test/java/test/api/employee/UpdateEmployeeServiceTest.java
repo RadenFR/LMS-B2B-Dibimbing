@@ -11,7 +11,7 @@ import test.api.BaseAuthenticatedTest;
 
 public class UpdateEmployeeServiceTest extends BaseAuthenticatedTest {
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void updateEmployeeSuccessfully() {
         ApiResponse<UpdateEmployeeResponse> response =
                 UpdateEmployeeService.updateEmployee(

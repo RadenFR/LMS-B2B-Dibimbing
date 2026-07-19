@@ -11,7 +11,7 @@ import api.utils.ApiResponse;
 
 public class DeleteEmployeeServiceTest extends BaseAuthenticatedTest {
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void deleteEmployeeSuccessfully() {
 
         ApiResponse<DeleteEmployeeResponse> response = DeleteEmployeeService.deleteEmployee();

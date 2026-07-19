@@ -9,11 +9,18 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 public class DriverManager {
 
     private static final ThreadLocal<WebDriver> driver = new ThreadLocal<>();
+    private static final ThreadLocal<String> browserName = new ThreadLocal<>();
 
     public static void initDriver(String browser) {
+
+        browserName.set(browser);
+
         WebDriver webDriver = null;
+
         switch (browser.toLowerCase()) {
+
             case "chrome" -> {
+
                 String githubActions = System.getenv("GITHUB_ACTIONS");
                 boolean isCI = githubActions != null && githubActions.equals("true");
 
@@ -21,14 +28,12 @@ public class DriverManager {
                 System.out.println("Running in CI: " + isCI);
 
                 if (!isCI) {
-                    System.out.println("Setting up ChromeDriver via WebDriverManager");
                     WebDriverManager.chromedriver().setup();
                 } else {
-                    System.out.println("Using pre-installed ChromeDriver from CI");
                     String chromeDriverPath = System.getenv("CHROMEDRIVER_PATH");
+
                     if (chromeDriverPath != null && !chromeDriverPath.isEmpty()) {
                         System.setProperty("webdriver.chrome.driver", chromeDriverPath);
-                        System.out.println("ChromeDriver path set to: " + chromeDriverPath);
                     }
                 }
 
@@ -39,47 +44,49 @@ public class DriverManager {
                 options.addArguments("--disable-extensions");
                 options.addArguments("--disable-plugins");
                 options.addArguments("--disable-component-extensions-with-background-pages");
+
                 options.setExperimentalOption("useAutomationExtension", false);
-                options.setExperimentalOption("excludeSwitches", new String[]{"enable-automation"});
+                options.setExperimentalOption(
+                        "excludeSwitches",
+                        new String[]{"enable-automation"}
+                );
 
                 if (isCI) {
-                    System.out.println("Configuring Chrome for CI environment");
+
                     String chromeBin = System.getenv("CHROME_BIN");
+
                     if (chromeBin != null && !chromeBin.isEmpty()) {
                         options.setBinary(chromeBin);
-                        System.out.println("Chrome binary set to: " + chromeBin);
-                    } else {
-                        System.out.println("CHROME_BIN not set, using default");
                     }
 
-                    options.addArguments("--headless");
+                    options.addArguments("--headless=new");
                     options.addArguments("--window-size=1920,1080");
                     options.addArguments("--no-sandbox");
                     options.addArguments("--disable-dev-shm-usage");
                     options.addArguments("--disable-gpu");
-                    System.out.println("Chrome binary: " + chromeBin);
-                    System.out.println("ChromeDriver path: "
-                            + System.getProperty("webdriver.chrome.driver"));
+
                 } else {
-                    options.addArguments("--user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
+
+                    options.addArguments(
+                            "--user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) " +
+                                    "AppleWebKit/537.36 (KHTML, like Gecko) " +
+                                    "Chrome/120.0.0.0 Safari/537.36"
+                    );
                 }
 
-                try {
-                    System.out.println("Creating ChromeDriver instance...");
-                    webDriver = new ChromeDriver(options);
-                    System.out.println("ChromeDriver created successfully!");
-                } catch (Exception e) {
-                    System.err.println("=== CHROME DRIVER ERROR ===");
-                    System.err.println("Message: " + e.getMessage());
-                    e.printStackTrace();
-                    throw e;
-                }
+                webDriver = new ChromeDriver(options);
             }
+
             case "firefox" -> {
+
                 WebDriverManager.firefoxdriver().setup();
                 webDriver = new FirefoxDriver();
+
             }
+
+            default -> throw new IllegalArgumentException("Browser tidak didukung: " + browser);
         }
+
         driver.set(webDriver);
     }
 
@@ -87,11 +94,17 @@ public class DriverManager {
         return driver.get();
     }
 
+    public static String getBrowser() {
+        return browserName.get();
+    }
+
     public static void quitDriver() {
+
         if (driver.get() != null) {
             driver.get().quit();
             driver.remove();
+            browserName.remove();
         }
+
     }
 }
-

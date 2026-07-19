@@ -9,7 +9,7 @@ import test.api.BaseAuthenticatedTest;
 
 public class UpdateProgramServiceTest extends BaseAuthenticatedTest {
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void updateProgramSuccessfully() {
         ApiResponse<UpdateProgramResponse> response =
                 UpdateProgramService.updateProgram(

@@ -9,7 +9,7 @@ import api.utils.ApiResponse;
 
 public class AddProgramServiceTest extends BaseAuthenticatedTest {
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void addProgramSuccessfully() {
         ApiResponse<AddProgramResponse> response = AddProgramService.addProgram(
                 "Tester Program Baru",
@@ -21,7 +21,7 @@ public class AddProgramServiceTest extends BaseAuthenticatedTest {
         Assert.assertNotNull(responseBody.data.createDivision);
     }
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void failedAddProgram() {
         ApiResponse<AddProgramResponse> response = AddProgramService.addProgram(
                 "Program tanpa deskripsi",

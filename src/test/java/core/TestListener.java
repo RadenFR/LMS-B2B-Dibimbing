@@ -47,7 +47,7 @@ public class TestListener implements ITestListener {
         extent.setSystemInfo("OS", System.getProperty("os.name"));
         extent.setSystemInfo("Java Version", System.getProperty("java.version"));
         extent.setSystemInfo("User", System.getProperty("user.name"));
-        extent.setSystemInfo("Browser", System.getProperty("Chrome"));
+        extent.setSystemInfo("Browser", DriverManager.getBrowser());
         extent.setSystemInfo("Environment", System.getProperty("env", "staging"));
 
         new File(SCREENSHOT_DIR).mkdirs();

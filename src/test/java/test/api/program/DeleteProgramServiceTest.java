@@ -9,7 +9,7 @@ import api.utils.ApiResponse;
 
 public class DeleteProgramServiceTest extends BaseAuthenticatedTest {
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void deleteProgramSuccessfully() {
 
         ApiResponse<DeleteProgramResponse> response = DeleteProgramService.deleteDivision();

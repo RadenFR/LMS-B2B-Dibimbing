@@ -9,7 +9,7 @@ import test.api.BaseAuthenticatedTest;
 
 public class AddEmployeeServiceTest extends BaseAuthenticatedTest {
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void addEmployeeSuccessfully() {
         ApiResponse<AddEmployeeResponse> response = AddEmployeeService.addEmployee(
                 "Dyna",
@@ -31,7 +31,7 @@ public class AddEmployeeServiceTest extends BaseAuthenticatedTest {
         Assert.assertNotNull(responseBody.data.createEmployee.id);
     }
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void addEmployeeFailed01() {
         ApiResponse<AddEmployeeResponse> response = AddEmployeeService.addEmployee(
                 "Dyra",
@@ -53,7 +53,7 @@ public class AddEmployeeServiceTest extends BaseAuthenticatedTest {
         Assert.assertNotNull(responseBody.data.createEmployee.id);
     }
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void addEmployeeFailed02() {
         ApiResponse<AddEmployeeResponse> response = AddEmployeeService.addEmployee(
                 "Dyra",
@@ -75,7 +75,7 @@ public class AddEmployeeServiceTest extends BaseAuthenticatedTest {
         Assert.assertNotNull(responseBody.data.createEmployee.id);
     }
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void addEmployeeFailed03() {
         ApiResponse<AddEmployeeResponse> response = AddEmployeeService.addEmployee(
                 "Dyra",

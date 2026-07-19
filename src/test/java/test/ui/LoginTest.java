@@ -24,7 +24,7 @@ public class LoginTest extends BaseTest {
         System.out.println("LoginPage : " + loginPage);
     }
 
-    @Test(priority = 1, groups = {"smoke"}, description = "Login dengan user dan pass terdaftar")
+    @Test(priority = 1, groups = {"ui"}, description = "Login dengan user dan pass terdaftar")
     public void TC_LGN_001() {
 
         logger.info("Memulai test login dengan credenrial standard user");
@@ -40,7 +40,7 @@ public class LoginTest extends BaseTest {
 
     }
 
-    @Test(priority = 2, groups = {"smoke"}, description = "Login dengan username tidak terdaftar")
+    @Test(priority = 2, groups = {"ui"}, description = "Login dengan username tidak terdaftar")
     public void TC_LGN_002() {
 
         logger.info("Memulai test login dengan username tidak terdaftar");
@@ -55,7 +55,7 @@ public class LoginTest extends BaseTest {
         logger.info("TestLoginFailed sudah dijalankan dengan sukses");
     }
 
-    @Test(priority = 3, groups = {"smoke"}, description = "Login dengan password salah")
+    @Test(priority = 3, groups = {"ui"}, description = "Login dengan password salah")
     public void TC_LGN_003() {
 
         logger.info("Memulai test login dengan password salah");
@@ -70,7 +70,7 @@ public class LoginTest extends BaseTest {
         logger.info("Test salah password sudah dijalankan dengan sukses");
     }
 
-    @Test(priority = 4, groups = {"smoke"}, description = "Login dengan mengkosongkan username dan password")
+    @Test(priority = 4, groups = {"ui"}, description = "Login dengan mengkosongkan username dan password")
     public void TC_LGN_004() {
 
         logger.info("Memulai test login dengan mengkosongkan textfield");
@@ -85,7 +85,7 @@ public class LoginTest extends BaseTest {
         logger.info("Test salah password sudah dijalankan dengan sukses");
     }
 
-    @Test(priority = 5, groups = {"smoke"}, description = "Login dengan mengkosongkan username")
+    @Test(priority = 5, groups = {"ui"}, description = "Login dengan mengkosongkan username")
     public void TC_LGN_005() {
 
         logger.info("Memulai test Login dengan mengkosongkan username");
@@ -100,7 +100,7 @@ public class LoginTest extends BaseTest {
         logger.info("Test salah password sudah dijalankan dengan sukses");
     }
 
-    @Test(priority = 6, groups = {"smoke"}, description = "Login dengan mengkosongkan password")
+    @Test(priority = 6, groups = {"ui"}, description = "Login dengan mengkosongkan password")
     public void TC_LGN_006() {
 
         logger.info("Memulai test Login dengan mengkosongkan password");
@@ -115,7 +115,7 @@ public class LoginTest extends BaseTest {
         logger.info("Test salah password sudah dijalankan dengan sukses");
     }
 
-    @Test(priority = 7, groups = {"smoke"}, description = "Forgot password")
+    @Test(priority = 7, groups = {"ui"}, description = "Forgot password")
     public void TC_LGN_007() {
 
         logger.info("Memulai test login dengan credenrial standard user");
@@ -130,7 +130,7 @@ public class LoginTest extends BaseTest {
         logger.info("Test forgot password berhasil");
     }
 
-    @Test(priority = 8, groups = {"smoke"}, description = "Logout")
+    @Test(priority = 8, groups = {"ui"}, description = "Logout")
     public void TC_LGN_008() {
 
         logger.info("Memulai test login dengan credenrial standard user");

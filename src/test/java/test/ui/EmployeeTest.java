@@ -28,7 +28,7 @@ public class EmployeeTest extends BaseTest {
         System.out.println("EmployeePage : " + employeePage);
     }
 
-    @Test(priority = 1, groups = {"smoke"}, description = "Tambah program studi")
+    @Test(priority = 1, groups = {"ui"}, description = "Tambah program studi")
     public void TC_EMP_001() {
 
         logger.info("Mulai Test");
@@ -48,7 +48,7 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil menambahkan data employee");
     }
 
-    @Test(priority = 2, groups = {"smoke"}, description = "Tambah program studi tanpa deskripsi")
+    @Test(priority = 2, groups = {"ui"}, description = "Tambah program studi tanpa deskripsi")
     public void TC_EMP_002() {
 
         logger.info("Mulai Test");
@@ -70,7 +70,7 @@ public class EmployeeTest extends BaseTest {
         );
     }
 
-    @Test(priority = 3, groups = {"smoke"}, description = "Tambah data employee")
+    @Test(priority = 3, groups = {"ui"}, description = "Tambah data employee")
     public void TC_EMP_003() {
 
         logger.info("Mulai Test");
@@ -93,7 +93,7 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil menambahkan data employee");
     }
 
-    @Test(priority = 4, groups = {"smoke"}, description = "Tambah data employee dengan id yang sama")
+    @Test(priority = 4, groups = {"ui"}, description = "Tambah data employee dengan id yang sama")
     public void TC_EMP_004() {
 
         logger.info("Mulai Test");
@@ -116,7 +116,7 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil menambahkan data employee");
     }
 
-    @Test(priority = 5, groups = {"smoke"}, description = "Tambah data employee dengan format email tidak sesuai")
+    @Test(priority = 5, groups = {"ui"}, description = "Tambah data employee dengan format email tidak sesuai")
     public void TC_EMP_005() {
 
         logger.info("Mulai Test");
@@ -139,7 +139,7 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil menambahkan data employee");
     }
 
-    @Test(priority = 6, groups = {"smoke"}, description = "Tambah data employee dengan email duplikat")
+    @Test(priority = 6, groups = {"ui"}, description = "Tambah data employee dengan email duplikat")
     public void TC_EMP_006() {
 
         logger.info("Mulai Test");
@@ -162,7 +162,7 @@ public class EmployeeTest extends BaseTest {
                 "Sistem menampilkan pesan error email sudah terdaftar");
     }
 
-    @Test(priority = 7, groups = {"smoke"}, description = "Tambah data employee dengan no hp duplikat")
+    @Test(priority = 7, groups = {"ui"}, description = "Tambah data employee dengan no hp duplikat")
     public void TC_EMP_007() {
 
         logger.info("Mulai Test");
@@ -185,7 +185,7 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil menambahkan data employee");
     }
 
-    @Test(priority = 8, groups = {"smoke"}, description = "Edit program studi")
+    @Test(priority = 8, groups = {"ui"}, description = "Edit program studi")
     public void TC_EMP_008() {
 
         logger.info("Mulai Test");
@@ -207,7 +207,7 @@ public class EmployeeTest extends BaseTest {
 
     }
 
-    @Test(priority = 9, groups = {"smoke"}, description = "Edit data employee")
+    @Test(priority = 9, groups = {"ui"}, description = "Edit data employee")
     public void TC_EMP_009() {
 
         logger.info("Mulai Test");
@@ -237,7 +237,7 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil update data employee");
     }
 
-    @Test(priority = 10, groups = {"smoke"}, description = "Hapus program studi yang memiliki employee")
+    @Test(priority = 10, groups = {"ui"}, description = "Hapus program studi yang memiliki employee")
     public void TC_EMP_010() {
 
         logger.info("Mulai Test");
@@ -255,7 +255,7 @@ public class EmployeeTest extends BaseTest {
         Assert.assertTrue(employeePage.verifyFailedDeleteProgram());
     }
 
-    @Test(priority = 11, groups = {"smoke"}, description = "Delete Employee")
+    @Test(priority = 11, groups = {"ui"}, description = "Delete Employee")
     public void TC_EMP_011() {
 
         logger.info("Mulai Test");
@@ -277,7 +277,7 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil hapus data employee");
     }
 
-    @Test(priority = 12, groups = {"smoke"}, description = "Delete Employee")
+    @Test(priority = 12, groups = {"ui"}, description = "Delete Employee")
     public void TC_EMP_012() {
 
         logger.info("Mulai Test");
@@ -299,7 +299,7 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil hapus data employee");
     }
 
-    @Test(priority = 13, groups = {"smoke"}, description = "Delete Employee")
+    @Test(priority = 13, groups = {"ui"}, description = "Delete Employee")
     public void TC_EMP_013() {
 
         logger.info("Mulai Test");
@@ -321,7 +321,7 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil hapus data employee");
     }
 
-    @Test(priority = 14, groups = {"smoke"}, description = "Hapus program studi")
+    @Test(priority = 14, groups = {"ui"}, description = "Hapus program studi")
     public void TC_EMP_014() {
 
         logger.info("Mulai Test");

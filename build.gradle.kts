@@ -68,3 +68,39 @@ tasks.test {
         showStandardStreams = true;
     }
 }
+
+// ===============================
+// UI TEST
+// ===============================
+tasks.register<Test>("uiTest") {
+    group = "verification"
+    description = "Run UI Test"
+
+    useTestNG {
+        suites("src/test/resources/suites/ui.xml")
+    }
+}
+
+// ===============================
+// API TEST
+// ===============================
+tasks.register<Test>("apiTest") {
+    group = "verification"
+    description = "Run API Test"
+
+    useTestNG {
+        suites("src/test/resources/suites/api.xml")
+    }
+}
+
+// ===============================
+// REGRESSION TEST
+// ===============================
+tasks.register<Test>("regressionTest") {
+    group = "verification"
+    description = "Run Regression Test"
+
+    useTestNG {
+        suites("src/test/resources/suites/regression.xml")
+    }
+}

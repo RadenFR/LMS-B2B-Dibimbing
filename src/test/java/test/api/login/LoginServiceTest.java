@@ -10,7 +10,7 @@ import api.utils.ApiResponse;
 
 public class LoginServiceTest {
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"api"})
     public void userAdminSuccessfullyLogIn() {
         String email = CredentialsConfig.EMAIL;
         String password = CredentialsConfig.PASSWORD;
