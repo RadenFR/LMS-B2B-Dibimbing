@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Source
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Java 17
@@ -32,8 +32,14 @@ jobs:
       - name: Grant execute permission
         run: chmod +x gradlew
 
+      - name: Verify Gradle Wrapper
+        run: ./gradlew --version
+
+      - name: Show Available Tasks
+        run: ./gradlew tasks --all
+
       - name: Run API Test
-        run: ./gradlew apiTest
+        run: ./gradlew clean apiTest --stacktrace
 
       - name: Upload API Report
         if: always()
@@ -41,9 +47,10 @@ jobs:
         with:
           name: API-Test-Report
           path: |
-            reports/**
             build/reports/**
+            build/test-results/**
             test-output/**
+            reports/**
 
   ui-test:
     name: UI Automation Test
@@ -51,7 +58,7 @@ jobs:
     needs: api-test
 
     steps:
-      - name: Checkout Source
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Java 17
@@ -67,10 +74,13 @@ jobs:
       - name: Grant execute permission
         run: chmod +x gradlew
 
+      - name: Verify Gradle Wrapper
+        run: ./gradlew --version
+
       - name: Run UI Test
         env:
           GITHUB_ACTIONS: true
-        run: ./gradlew uiTest
+        run: ./gradlew clean uiTest --stacktrace
 
       - name: Upload UI Report
         if: always()
@@ -78,11 +88,12 @@ jobs:
         with:
           name: UI-Test-Report
           path: |
-            reports/**
             build/reports/**
+            build/test-results/**
             test-output/**
+            reports/**
 
-  regression:
+  regression-test:
     name: Regression Test
     runs-on: ubuntu-latest
     needs:
@@ -92,7 +103,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
 
     steps:
-      - name: Checkout Source
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Java 17
@@ -108,17 +119,21 @@ jobs:
       - name: Grant execute permission
         run: chmod +x gradlew
 
-      - name: Run Regression Suite
+      - name: Verify Gradle Wrapper
+        run: ./gradlew --version
+
+      - name: Run Regression Test
         env:
           GITHUB_ACTIONS: true
-        run: ./gradlew regressionTest
+        run: ./gradlew clean regressionTest --stacktrace
 
       - name: Upload Regression Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Regression-Report
+          name: Regression-Test-Report
           path: |
-            reports/**
             build/reports/**
+            build/test-results/**
             test-output/**
+            reports/**
