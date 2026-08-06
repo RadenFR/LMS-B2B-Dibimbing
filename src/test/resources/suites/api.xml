@@ -2,14 +2,10 @@
 
 <suite name="API Test Suite">
 
-    <listeners>
-        <listener class-name="core.TestListener"/>
-    </listeners>
-
     <test name="Login API">
         <groups>
             <run>
-                <include name="smoke"/>
+                <include name="api"/>
                 <exclude name="p2"/>
             </run>
         </groups>
@@ -22,30 +18,14 @@
     <test name="Program API">
         <groups>
             <run>
-                <include name="smoke"/>
+                <include name="api"/>
                 <exclude name="p2"/>
             </run>
         </groups>
 
         <classes>
-            <class name="test.api.program.AddProgramServiceTest"/>
-            <class name="test.api.program.UpdateProgramServiceTest"/>
-            <class name="test.api.program.DeleteProgramServiceTest"/>
-        </classes>
-    </test>
-
-    <test name="Employee API">
-        <groups>
-            <run>
-                <include name="smoke"/>
-                <exclude name="p2"/>
-            </run>
-        </groups>
-
-        <classes>
-            <class name="test.api.employee.AddEmployeeServiceTest"/>
-            <class name="test.api.employee.UpdateEmployeeServiceTest"/>
-            <class name="test.api.employee.DeleteEmployeeServiceTest"/>
+            <class name="test.api.program.DivisionCrudTest"/>
+            <class name="test.api.employee.EmployeeCrudTest"></class>
         </classes>
     </test>
 

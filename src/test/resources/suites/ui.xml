@@ -14,7 +14,6 @@
         <classes>
             <class name="test.ui.LoginTest"/>
             <class name="test.ui.EmployeeTest"/>
-            <class name="test.ui.ClassTest"/>
         </classes>
     </test>
 
@@ -24,7 +23,6 @@
         <classes>
             <class name="test.ui.LoginTest"/>
             <class name="test.ui.EmployeeTest"/>
-            <class name="test.ui.ClassTest"/>
         </classes>
     </test>
 

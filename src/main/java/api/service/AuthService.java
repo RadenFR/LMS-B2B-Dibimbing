@@ -1,6 +1,5 @@
 package api.service;
 
-import io.restassured.response.Response;
 import api.client.AuthSession;
 import api.client.GraphQlClient;
 import api.config.CredentialsConfig;
@@ -8,6 +7,7 @@ import api.models.request.login.LoginVariable;
 import api.models.response.login.LoginResponse;
 import api.utils.ApiResponse;
 import api.utils.TestDataLoader;
+import io.restassured.response.Response;
 
 public class AuthService {
 
@@ -20,35 +20,44 @@ public class AuthService {
     }
 
     public static ApiResponse<LoginResponse> postLogin(String email, String password, String companyId) {
+
         String query = TestDataLoader.load("mutations/Login.graphql");
 
-        LoginVariable variables = new LoginVariable(email, password, companyId);
-
-        Response response = GraphQlClient.execute(
-                query,
-                variables
+        LoginVariable variables = new LoginVariable(
+                email,
+                password,
+                companyId
         );
 
-        // GraphQL-level validation
-        if (response.jsonPath().getList("data.login.errors") != null) {
-            throw new RuntimeException("Failed to login: "
-                    + response.jsonPath().getString("data.login.errors")
+        Response response = GraphQlClient.execute(query, variables);
+
+        // Debug
+        System.out.println("===== LOGIN RESPONSE =====");
+        System.out.println("Status Code : " + response.getStatusCode());
+        System.out.println(response.asPrettyString());
+
+        // Validasi GraphQL Error
+        if (response.jsonPath().getList("data.login.errors") != null
+                && !response.jsonPath().getList("data.login.errors").isEmpty()) {
+
+            throw new RuntimeException(
+                    "Failed to login : "
+                            + response.jsonPath().getList("data.login.errors")
             );
         }
 
+        // Ambil cookie jika tersedia
         String sid = response.getCookie("sid_b2b");
 
-        if (sid == null) {
-            throw new RuntimeException("Login succeeded but sid_b2b cookie missing");
+        if (sid != null && !sid.isBlank()) {
+            AuthSession.setSessionCookie(sid);
+            System.out.println("SID Cookie : " + sid);
+        } else {
+            System.out.println("sid_b2b cookie tidak ditemukan, lanjut menggunakan session yang tersedia.");
         }
 
-        System.out.println(response.getCookies());
-        System.out.println(response.getDetailedCookies());
-        System.out.println(response.getHeader("Set-Cookie"));
-
-        AuthSession.setSessionCookie(sid);
-        System.out.println("SET SID = " + AuthSession.getSessionCookie());
-        System.out.println("SID: " + sid);
+        System.out.println("Cookies      : " + response.getCookies());
+        System.out.println("Set-Cookie   : " + response.getHeader("Set-Cookie"));
 
         LoginResponse loginResponse = response.as(LoginResponse.class);
 

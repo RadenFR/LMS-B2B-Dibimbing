@@ -4,7 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class UpdateEmployeeVariable {
+
     public static Map<String, Object> variables(
+            String id,
             String name,
             String employeeId,
             String email,
@@ -16,28 +18,27 @@ public class UpdateEmployeeVariable {
             String dateOfBirth,
             String address,
             String nik,
-            String npwp,
-            String id
+            String npwp
     ) {
-        Map<String, Object> inputData = new HashMap<>();
-        inputData.put("name", name);
-        inputData.put("employeeId", employeeId);
-        inputData.put("email", email);
-        inputData.put("phoneNumber", phoneNumber);
-        inputData.put("divisionId", divisionId);
-        inputData.put("employeeRole", employeeRole);
-        inputData.put("angkatanId", angkatanId);
-        inputData.put("gender", gender);
-        inputData.put("dateOfBirth", dateOfBirth);
-        inputData.put("address", address);
-        inputData.put("nik", nik);
-        inputData.put("npwp", npwp);
 
-        // Wrap it in the variables map
-        Map<String, Object> inputVariables = new HashMap<>();
-        inputVariables.put("id", id);
-        inputVariables.put("input", inputData);
+        Map<String, Object> input = new HashMap<>();
+        input.put("name", name);
+        input.put("employeeId", employeeId);
+        input.put("email", email);
+        input.put("phoneNumber", phoneNumber);
+        input.put("divisionId", divisionId);
+        input.put("employeeRole", employeeRole);
+        input.put("angkatanId", angkatanId);
+        input.put("gender", gender);
+        input.put("dateOfBirth", dateOfBirth);
+        input.put("address", address);
+        input.put("nik", nik);
+        input.put("npwp", npwp);
 
-        return inputVariables;
+        Map<String, Object> variables = new HashMap<>();
+        variables.put("id", id);
+        variables.put("input", input);
+
+        return variables;
     }
 }
