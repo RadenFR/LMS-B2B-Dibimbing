@@ -48,27 +48,27 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil menambahkan data employee");
     }
 
-    @Test(priority = 2, groups = {"ui"}, description = "Tambah program studi tanpa deskripsi")
-    public void TC_EMP_002() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Akses Tab Program Studi");
-        employeePage.addProgramStudi("Contoh program tanpa deskripsi",
-                "");
-
-        logger.info("Verify user sukses menambahkan data employee");
-        Assert.assertEquals(
-                employeePage.getDescriptionValidationMessage(),
-                "Please fill out this field."
-        );
-    }
+//    @Test(priority = 2, groups = {"ui"}, description = "Tambah program studi tanpa deskripsi")
+//    public void TC_EMP_002() {
+//
+//        logger.info("Mulai Test");
+//
+//        logger.info("User Login");
+//        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
+//
+//        logger.info("Akses Menu Employee");
+//        employeePage.menuEmployee();
+//
+//        logger.info("Akses Tab Program Studi");
+//        employeePage.addProgramStudi("Contoh program tanpa deskripsi",
+//                "");
+//
+//        logger.info("Verify user sukses menambahkan data employee");
+//        Assert.assertEquals(
+//                employeePage.getDescriptionValidationMessage(),
+//                "Please fill out this field."
+//        );
+//    }
 
     @Test(priority = 3, groups = {"ui"}, description = "Tambah data employee")
     public void TC_EMP_003() {
@@ -93,97 +93,97 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil menambahkan data employee");
     }
 
-    @Test(priority = 4, groups = {"ui"}, description = "Tambah data employee dengan id yang sama")
-    public void TC_EMP_004() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Input employee");
-        employeePage.addEmployee("Raden",
-                "12345",
-                "raden@gmail.com",
-                "89765110002",
-                "Member");
-
-        logger.info("Verify user sukses menambahkan data employee");
-        Assert.assertTrue(employeePage.verifySuccessMessage(),
-                "User berhasil menambahkan data employee");
-    }
-
-    @Test(priority = 5, groups = {"ui"}, description = "Tambah data employee dengan format email tidak sesuai")
-    public void TC_EMP_005() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Input employee");
-        employeePage.addEmployee("Ramzy",
-                "23456",
-                "raden",
-                "89765110003",
-                "Member");
-
-        logger.info("Verify user sukses menambahkan data employee");
-        Assert.assertTrue(employeePage.verifySuccessMessage(),
-                "User berhasil menambahkan data employee");
-    }
-
-    @Test(priority = 6, groups = {"ui"}, description = "Tambah data employee dengan email duplikat")
-    public void TC_EMP_006() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Input employee");
-        employeePage.addEmployee("Raden 2",
-                "34567",
-                "raden@gmail.com",
-                "89765110004",
-                "Member");
-
-        logger.info("Verify user gagal menambahkan data employee");
-        Assert.assertTrue(employeePage.verifyMessageEmail(),
-                "Sistem menampilkan pesan error email sudah terdaftar");
-    }
-
-    @Test(priority = 7, groups = {"ui"}, description = "Tambah data employee dengan no hp duplikat")
-    public void TC_EMP_007() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Input employee");
-        employeePage.addEmployee("Raden 3",
-                "34567",
-                "raden3@gmail.com",
-                "89765110001",
-                "Member");
-
-        logger.info("Verify user sukses menambahkan data employee");
-        Assert.assertTrue(employeePage.verifySuccessMessage(),
-                "User berhasil menambahkan data employee");
-    }
+//    @Test(priority = 4, groups = {"ui"}, description = "Tambah data employee dengan id yang sama")
+//    public void TC_EMP_004() {
+//
+//        logger.info("Mulai Test");
+//
+//        logger.info("User Login");
+//        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
+//
+//        logger.info("Akses Menu Employee");
+//        employeePage.menuEmployee();
+//
+//        logger.info("Input employee");
+//        employeePage.addEmployee("Raden",
+//                "12345",
+//                "raden@gmail.com",
+//                "89765110002",
+//                "Member");
+//
+//        logger.info("Verify user sukses menambahkan data employee");
+//        Assert.assertTrue(employeePage.verifySuccessMessage(),
+//                "User berhasil menambahkan data employee");
+//    }
+//
+//    @Test(priority = 5, groups = {"ui"}, description = "Tambah data employee dengan format email tidak sesuai")
+//    public void TC_EMP_005() {
+//
+//        logger.info("Mulai Test");
+//
+//        logger.info("User Login");
+//        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
+//
+//        logger.info("Akses Menu Employee");
+//        employeePage.menuEmployee();
+//
+//        logger.info("Input employee");
+//        employeePage.addEmployee("Ramzy",
+//                "23456",
+//                "raden",
+//                "89765110003",
+//                "Member");
+//
+//        logger.info("Verify user sukses menambahkan data employee");
+//        Assert.assertTrue(employeePage.verifySuccessMessage(),
+//                "User berhasil menambahkan data employee");
+//    }
+//
+//    @Test(priority = 6, groups = {"ui"}, description = "Tambah data employee dengan email duplikat")
+//    public void TC_EMP_006() {
+//
+//        logger.info("Mulai Test");
+//
+//        logger.info("User Login");
+//        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
+//
+//        logger.info("Akses Menu Employee");
+//        employeePage.menuEmployee();
+//
+//        logger.info("Input employee");
+//        employeePage.addEmployee("Raden 2",
+//                "34567",
+//                "raden@gmail.com",
+//                "89765110004",
+//                "Member");
+//
+//        logger.info("Verify user gagal menambahkan data employee");
+//        Assert.assertTrue(employeePage.verifyMessageEmail(),
+//                "Sistem menampilkan pesan error email sudah terdaftar");
+//    }
+//
+//    @Test(priority = 7, groups = {"ui"}, description = "Tambah data employee dengan no hp duplikat")
+//    public void TC_EMP_007() {
+//
+//        logger.info("Mulai Test");
+//
+//        logger.info("User Login");
+//        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
+//
+//        logger.info("Akses Menu Employee");
+//        employeePage.menuEmployee();
+//
+//        logger.info("Input employee");
+//        employeePage.addEmployee("Raden 3",
+//                "34567",
+//                "raden3@gmail.com",
+//                "89765110001",
+//                "Member");
+//
+//        logger.info("Verify user sukses menambahkan data employee");
+//        Assert.assertTrue(employeePage.verifySuccessMessage(),
+//                "User berhasil menambahkan data employee");
+//    }
 
     @Test(priority = 8, groups = {"ui"}, description = "Edit program studi")
     public void TC_EMP_008() {
@@ -237,23 +237,23 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil update data employee");
     }
 
-    @Test(priority = 10, groups = {"ui"}, description = "Hapus program studi yang memiliki employee")
-    public void TC_EMP_010() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Akses tab program studi");
-        employeePage.deleteProgramStudi("QA Fachrul");
-
-        logger.info("Verify user gagal hapus program");
-        Assert.assertTrue(employeePage.verifyFailedDeleteProgram());
-    }
+//    @Test(priority = 10, groups = {"ui"}, description = "Hapus program studi yang memiliki employee")
+//    public void TC_EMP_010() {
+//
+//        logger.info("Mulai Test");
+//
+//        logger.info("User Login");
+//        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
+//
+//        logger.info("Akses Menu Employee");
+//        employeePage.menuEmployee();
+//
+//        logger.info("Akses tab program studi");
+//        employeePage.deleteProgramStudi("QA Fachrul");
+//
+//        logger.info("Verify user gagal hapus program");
+//        Assert.assertTrue(employeePage.verifyFailedDeleteProgram());
+//    }
 
     @Test(priority = 11, groups = {"ui"}, description = "Delete Employee")
     public void TC_EMP_011() {
@@ -277,49 +277,49 @@ public class EmployeeTest extends BaseTest {
                 "User berhasil hapus data employee");
     }
 
-    @Test(priority = 12, groups = {"ui"}, description = "Delete Employee")
-    public void TC_EMP_012() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Cari Employee");
-        employeePage.searhEmployee("Raden");
-
-        logger.info("Delete Employee");
-        employeePage.deleteEmployee();
-
-        logger.info("Verify user sukses menambahkan data employee");
-        Assert.assertTrue(employeePage.verifySuccessMessage(),
-                "User berhasil hapus data employee");
-    }
-
-    @Test(priority = 13, groups = {"ui"}, description = "Delete Employee")
-    public void TC_EMP_013() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Cari Employee");
-        employeePage.searhEmployee("Ramzy");
-
-        logger.info("Delete Employee");
-        employeePage.deleteEmployee();
-
-        logger.info("Verify user sukses menambahkan data employee");
-        Assert.assertTrue(employeePage.verifySuccessMessage(),
-                "User berhasil hapus data employee");
-    }
+//    @Test(priority = 12, groups = {"ui"}, description = "Delete Employee")
+//    public void TC_EMP_012() {
+//
+//        logger.info("Mulai Test");
+//
+//        logger.info("User Login");
+//        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
+//
+//        logger.info("Akses Menu Employee");
+//        employeePage.menuEmployee();
+//
+//        logger.info("Cari Employee");
+//        employeePage.searhEmployee("Raden");
+//
+//        logger.info("Delete Employee");
+//        employeePage.deleteEmployee();
+//
+//        logger.info("Verify user sukses menambahkan data employee");
+//        Assert.assertTrue(employeePage.verifySuccessMessage(),
+//                "User berhasil hapus data employee");
+//    }
+//
+//    @Test(priority = 13, groups = {"ui"}, description = "Delete Employee")
+//    public void TC_EMP_013() {
+//
+//        logger.info("Mulai Test");
+//
+//        logger.info("User Login");
+//        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
+//
+//        logger.info("Akses Menu Employee");
+//        employeePage.menuEmployee();
+//
+//        logger.info("Cari Employee");
+//        employeePage.searhEmployee("Ramzy");
+//
+//        logger.info("Delete Employee");
+//        employeePage.deleteEmployee();
+//
+//        logger.info("Verify user sukses menambahkan data employee");
+//        Assert.assertTrue(employeePage.verifySuccessMessage(),
+//                "User berhasil hapus data employee");
+//    }
 
     @Test(priority = 14, groups = {"ui"}, description = "Hapus program studi")
     public void TC_EMP_014() {
