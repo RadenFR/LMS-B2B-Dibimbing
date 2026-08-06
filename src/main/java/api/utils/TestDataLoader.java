@@ -6,12 +6,14 @@ import java.nio.charset.StandardCharsets;
 public class TestDataLoader {
 
     public static String load(String path) {
+        System.out.println("Loading GraphQL: " + path);
+
         InputStream is = TestDataLoader.class
                 .getClassLoader()
                 .getResourceAsStream(path);
 
         if (is == null) {
-            throw new RuntimeException("GraphQL file not found: " + path);
+            throw new RuntimeException("GraphQL file NOT FOUND: " + path);
         }
 
         try {
