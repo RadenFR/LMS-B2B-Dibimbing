@@ -28,26 +28,6 @@ public class EmployeeTest extends BaseTest {
         System.out.println("EmployeePage : " + employeePage);
     }
 
-    @Test(priority = 1, groups = {"ui"}, description = "Tambah program studi")
-    public void TC_EMP_001() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Akses Tab Program Studi");
-        employeePage.addProgramStudi("Ini contoh tambah QA",
-                "contoh deskripsi QA");
-
-        logger.info("Verify user sukses menambahkan data employee");
-        Assert.assertTrue(employeePage.verifySuccessMessage(),
-                "User berhasil menambahkan data employee");
-    }
-
 //    @Test(priority = 2, groups = {"ui"}, description = "Tambah program studi tanpa deskripsi")
 //    public void TC_EMP_002() {
 //
@@ -185,28 +165,6 @@ public class EmployeeTest extends BaseTest {
 //                "User berhasil menambahkan data employee");
 //    }
 
-    @Test(priority = 8, groups = {"ui"}, description = "Edit program studi")
-    public void TC_EMP_008() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Akses tab program studi");
-        employeePage.editProgramStudi("Ini contoh tambah QA",
-                "QA Fachrul",
-                "Fachrul QA");
-
-        logger.info("Verify user sukses update program studi");
-        Assert.assertTrue(employeePage.verifySuccessMessage(),
-                "User berhasil update program studi");
-
-    }
-
     @Test(priority = 9, groups = {"ui"}, description = "Edit data employee")
     public void TC_EMP_009() {
 
@@ -320,23 +278,4 @@ public class EmployeeTest extends BaseTest {
 //        Assert.assertTrue(employeePage.verifySuccessMessage(),
 //                "User berhasil hapus data employee");
 //    }
-
-    @Test(priority = 14, groups = {"ui"}, description = "Hapus program studi")
-    public void TC_EMP_014() {
-
-        logger.info("Mulai Test");
-
-        logger.info("User Login");
-        loginPage.login(config.getProperty("standardUser"), config.getProperty("password"));
-
-        logger.info("Akses Menu Employee");
-        employeePage.menuEmployee();
-
-        logger.info("Akses tab program studi");
-        employeePage.deleteProgramStudi("QA Fachrul");
-
-        logger.info("Verify user gagal hapus program");
-        Assert.assertTrue(employeePage.verifySuccessMessage(),
-                "User seharusnya bisa menghapus program");
-    }
 }

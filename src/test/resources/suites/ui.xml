@@ -12,7 +12,9 @@
         <parameter name="browser" value="chrome"/>
 
         <classes>
-            <class name="test.ui.LoginTest"/>
+            <class name="test.ui.login.LoginTest"/>
+            <class name="test.ui.login.LoginNegativeTest"/>
+            <class name="test.ui.program.ProgramTest"/>
             <class name="test.ui.EmployeeTest"/>
         </classes>
     </test>
@@ -21,7 +23,7 @@
 <!--        <parameter name="browser" value="firefox"/>-->
 
 <!--        <classes>-->
-<!--            <class name="test.ui.LoginTest"/>-->
+<!--            <class name="test.ui.login.LoginTest"/>-->
 <!--            <class name="test.ui.EmployeeTest"/>-->
 <!--        </classes>-->
 <!--    </test>-->

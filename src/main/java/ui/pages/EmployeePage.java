@@ -109,10 +109,10 @@ public class EmployeePage extends EmployeeLocator {
                                  String editDescriptionProgram) {
         waitForElementToBeVisible(tabProgram);
         tabProgram.click();
-        waitForElementToBeVisible(inputSearchBarProgram);
+        wait.until(ExpectedConditions.elementToBeClickable(inputSearchBarProgram));
         inputSearchBarProgram.click();
         inputSearchBarProgram.sendKeys(searchProgram);
-        waitForElementToBeVisible(detailProgram);
+        wait.until(ExpectedConditions.elementToBeClickable(detailProgram));
         detailProgram.click();
         waitForElementToBeVisible(editProgram);
         editProgram.click();
@@ -132,7 +132,7 @@ public class EmployeePage extends EmployeeLocator {
         waitForElementToBeVisible(inputSearchBarProgram);
         inputSearchBarProgram.click();
         inputSearchBarProgram.sendKeys(searhProgram);
-        waitForElementToBeVisible(detailProgram);
+        wait.until(ExpectedConditions.elementToBeClickable(detailProgram));
         detailProgram.click();
         waitForElementToBeVisible(editProgram);
         editProgram.click();
