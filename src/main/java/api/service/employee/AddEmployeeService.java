@@ -44,18 +44,20 @@ public class AddEmployeeService {
         );
 
 
-        System.out.println("Query: " + query);
-        System.out.println("Variables: " + variable);
+        Response response = GraphQlClient.execute(query, variable);
 
-        Response response = GraphQlClient.execute(
-                query,
-                variable
-        );
+        System.out.println("========== STATUS ==========");
+        System.out.println(response.getStatusCode());
+
+        System.out.println("========== RESPONSE ==========");
+        System.out.println(response.asPrettyString());
+
+        AddEmployeeResponse body = response.as(AddEmployeeResponse.class);
 
         return new ApiResponse<>(
                 response.getStatusCode(),
                 response.getHeaders(),
-                response.as(AddEmployeeResponse.class)
+                body
         );
     }
 }

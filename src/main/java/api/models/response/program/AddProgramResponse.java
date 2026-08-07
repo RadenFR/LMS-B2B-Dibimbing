@@ -1,11 +1,13 @@
 package api.models.response.program;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AddProgramResponse {
 
     public Data data;
+    public List<GraphQLError> errors;   // <-- HARUS ADA
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Data {
@@ -14,16 +16,15 @@ public class AddProgramResponse {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class CreateDivision {
-
         public String id;
-
         public String code;
-
         public String name;
-
         public String description;
+    }
 
-        @JsonProperty("__typename")
-        public String typeName;
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class GraphQLError {
+        public String message;
+        public String path;
     }
 }

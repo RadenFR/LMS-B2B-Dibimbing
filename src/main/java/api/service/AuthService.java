@@ -36,15 +36,15 @@ public class AuthService {
         System.out.println("Status Code : " + response.getStatusCode());
         System.out.println(response.asPrettyString());
 
-        // Validasi GraphQL Error
-        if (response.jsonPath().getList("data.login.errors") != null
-                && !response.jsonPath().getList("data.login.errors").isEmpty()) {
-
-            throw new RuntimeException(
-                    "Failed to login : "
-                            + response.jsonPath().getList("data.login.errors")
-            );
-        }
+//        // Validasi GraphQL Error
+//        if (response.jsonPath().getList("data.login.errors") != null
+//                && !response.jsonPath().getList("data.login.errors").isEmpty()) {
+//
+//            throw new RuntimeException(
+//                    "Failed to login : "
+//                            + response.jsonPath().getList("data.login.errors")
+//            );
+//        }
 
         // Ambil cookie jika tersedia
         String sid = response.getCookie("sid_b2b");

@@ -3,9 +3,15 @@ package api.models.response.employee;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.List;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AddEmployeeResponse {
 
     public Data data;
+
+    // Top-level GraphQL errors
+    public List<GraphQLError> errors;
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Data {
@@ -31,5 +37,12 @@ public class AddEmployeeResponse {
 
         @JsonProperty("__typename")
         public String typeName;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class GraphQLError {
+
+        public String message;
+        public Object path;
     }
 }

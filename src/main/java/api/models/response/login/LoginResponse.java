@@ -1,5 +1,7 @@
 package api.models.response.login;
 
+import java.util.List;
+
 public class LoginResponse {
 
     public Data data;
@@ -10,7 +12,7 @@ public class LoginResponse {
 
     public static class Login {
         public User user;
-        public Errors errors;
+        public List<ErrorItem> errors;
     }
 
     public static class User {
@@ -20,7 +22,7 @@ public class LoginResponse {
         public String companyId;
     }
 
-    public static class Errors {
+    public static class ErrorItem {
         public String field;
         public String message;
     }
